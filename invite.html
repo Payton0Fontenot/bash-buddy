@@ -175,9 +175,14 @@ const HEADS = [
 ];
 // Profanity check, word by word. ROOTS are flagged anywhere inside a word; WORDS only as whole words.
 const ROOTS = ['fuck', 'cunt', 'nigg', 'faggot', 'motherf', 'shit'];
-const ROOT_OK = ['shitake', 'shiitake'];
+const ROOT_OK = ['shitake', 'shiitake', 'snigger', 'sniggers', 'sniggered', 'sniggering'];
 const JOINED = new Set(['fuck', 'fucks', 'fucked', 'fucker', 'fucking', 'fuckin', 'cunt', 'cunts', 'shit', 'shits', 'shitty', 'nigger', 'niggers', 'nigga', 'niggas', 'faggot', 'faggots', 'motherfucker']);
-const WORDS = new Set(['ass', 'asses', 'asshole', 'assholes', 'dumbass', 'jackass', 'bitch', 'bitches', 'bitchy', 'bastard', 'bastards', 'dick', 'dicks', 'dickhead', 'cock', 'cocks', 'pussy', 'pussies', 'slut', 'sluts', 'slutty', 'whore', 'whores', 'retard', 'retards', 'retarded', 'fag', 'fags', 'porn', 'porno', 'sex', 'sexy', 'penis', 'vagina', 'boob', 'boobs', 'tit', 'tits', 'titty', 'titties', 'wtf', 'stfu', 'fuck', 'fucking', 'shit', 'shitty', 'cunt']);
+const WORDS = new Set(['ass', 'asses', 'asshole', 'assholes', 'dumbass', 'jackass', 'bitch', 'bitches', 'bitchy', 'bastard', 'bastards', 'dick', 'dicks', 'dickhead', 'cock', 'cocks', 'pussy', 'pussies', 'slut', 'sluts', 'slutty', 'whore', 'whores', 'retard', 'retards', 'retarded', 'fag', 'fags', 'porn', 'porno', 'sex', 'sexy', 'penis', 'vagina', 'boob', 'boobs', 'tit', 'tits', 'titty', 'titties', 'wtf', 'stfu', 'fuck', 'fucking', 'shit', 'shitty', 'cunt',
+  // slurs and hate terms, whole words only so words like raccoon, spicy and Japan still pass
+  'chink', 'chinks', 'spic', 'spics', 'spick', 'kike', 'kikes', 'wetback', 'wetbacks', 'gook', 'gooks', 'beaner', 'beaners', 'coon', 'coons', 'jap', 'japs', 'wop', 'wops', 'dago', 'dagos', 'paki', 'pakis', 'towelhead', 'towelheads', 'raghead', 'ragheads', 'redskin', 'redskins', 'negro', 'negros', 'negroes', 'darkie', 'darkies', 'sambo', 'gyp', 'squaw', 'injun', 'zipperhead', 'chinaman',
+  'tranny', 'trannies', 'shemale', 'dyke', 'dykes', 'homo', 'homos', 'faggot', 'faggots', 'fagot', 'lesbo', 'lesbos',
+  'retarded', 'spaz', 'mongoloid', 'tard', 'tards',
+  'nazi', 'nazis', 'hitler', 'heil', 'kkk', 'whitepower', 'siegheil', 'twat', 'twats']);
 
 const state = { type: 'bday', design: { bday: 'frame', kids: 'rainbow' }, head: { bday: 'classic', kids: 'lookwho' }, own: '' };
 
