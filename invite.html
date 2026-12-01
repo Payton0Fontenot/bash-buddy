@@ -68,6 +68,8 @@
 .mk .mk-status{min-height:22px;margin:12px 0 0;font-size:14px;color:var(--mk-soft);text-align:center}
 @media(max-width:900px){.mk .mk-wrap{grid-template-columns:minmax(0,1fr)}.mk .mk-preview{position:static;order:-1;max-width:440px;width:100%;margin:0 auto}}
 @media(max-width:560px){.mk{padding:28px 20px 56px}.mk .mk-fields{grid-template-columns:minmax(0,1fr)}}
+.mk input[aria-invalid=true]{border-color:#D6006F;box-shadow:0 0 0 2px #D6006F inset}
+.mk button:disabled{opacity:.4;cursor:not-allowed}
 </style>
 </head>
 <body data-no-motif>
@@ -101,7 +103,8 @@
 <label>Address<input id="f-addr" maxlength="40" autocomplete="off"></label>
 <label>RSVP to<input id="f-rsvp" maxlength="20" autocomplete="off"></label>
 <label>RSVP phone or contact<input id="f-contact" maxlength="28" autocomplete="off"></label>
-<div class="mk-full"><label>Note for guests <em>(optional)</em><input id="f-note" maxlength="40" autocomplete="off"></label><p class="mk-err mk-msg" id="note-msg" hidden>Let’s keep it party friendly, so this note is left off the invitation. If you believe this is an error, <a href="/contact?topic=invitation-maker" target="_blank" rel="noopener">contact us here</a>.</p></div>
+<div class="mk-full"><label>Note for guests <em>(optional)</em><input id="f-note" maxlength="40" autocomplete="off"></label></div>
+<p class="mk-err mk-msg mk-full" id="fields-msg" hidden>Let’s keep it party friendly. Please change the highlighted field. If you believe this is an error, <a href="/contact?topic=invitation-maker" target="_blank" rel="noopener">contact us here</a>.</p>
 </div>
 </div>
 
@@ -175,7 +178,9 @@ const HEADS = [
 ];
 // Profanity check, word by word. ROOTS are flagged anywhere inside a word; WORDS only as whole words.
 const ROOTS = ['fuck', 'cunt', 'nigg', 'faggot', 'motherf', 'shit'];
-const ROOT_OK = ['shitake', 'shiitake', 'snigger', 'sniggers', 'sniggered', 'sniggering'];
+const ROOT_OK = ['shitake', 'shiitake', 'shitara'];
+// Real names and nicknames that are crude words elsewhere. Name fields still block slurs and hard profanity.
+const NAME_OK = new Set(['dick', 'dicks', 'cock', 'ass', 'tit', 'gyp', 'sambo', 'fag']);
 const JOINED = new Set(['fuck', 'fucks', 'fucked', 'fucker', 'fucking', 'fuckin', 'cunt', 'cunts', 'shit', 'shits', 'shitty', 'nigger', 'niggers', 'nigga', 'niggas', 'faggot', 'faggots', 'motherfucker']);
 const WORDS = new Set(['ass', 'asses', 'asshole', 'assholes', 'dumbass', 'jackass', 'bitch', 'bitches', 'bitchy', 'bastard', 'bastards', 'dick', 'dicks', 'dickhead', 'cock', 'cocks', 'pussy', 'pussies', 'slut', 'sluts', 'slutty', 'whore', 'whores', 'retard', 'retards', 'retarded', 'fag', 'fags', 'porn', 'porno', 'sex', 'sexy', 'penis', 'vagina', 'boob', 'boobs', 'tit', 'tits', 'titty', 'titties', 'wtf', 'stfu', 'fuck', 'fucking', 'shit', 'shitty', 'cunt',
   // slurs and hate terms, whole words only so words like raccoon, spicy and Japan still pass
@@ -189,23 +194,23 @@ const state = { type: 'bday', design: { bday: 'frame', kids: 'rainbow' }, head: 
 function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 function possessive(n) { return /s$/i.test(n) ? n + '’' : n + '’s'; }
 function tokens(t) { return t.toLowerCase().replace(/[’']/g, '').replace(/0/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/[4@]/g, 'a').replace(/[5$]/g, 's').replace(/7/g, 't').split(/[^a-z*]+/).filter(Boolean); }
-function badWord(w) {
+function badWord(w, ok) {
   const squeezed = w.replace(/(.)\1+/g, '$1');
   if ((ROOTS.some(r => w.includes(r)) || ['fuck', 'cunt', 'shit', 'motherf'].some(r => squeezed.includes(r))) && !ROOT_OK.includes(w)) return true;
-  if (WORDS.has(w)) return true;
-  if (w.includes('*') && w.replace(/\*/g, '').length >= 1) { const re = new RegExp('^' + w.replace(/\*/g, '[a-z]') + '$'); return [...WORDS].some(x => re.test(x)); }
+  if (WORDS.has(w) && !(ok && ok.has(w))) return true;
+  if (w.includes('*') && w.replace(/\*/g, '').length >= 1) { const re = new RegExp('^' + w.replace(/\*/g, '[a-z]') + '$'); return [...WORDS].some(x => !(ok && ok.has(x)) && re.test(x)); }
   return false;
 }
-function cleanOwn(t) {
-  const tk = tokens(t); if (tk.some(badWord)) return false;
+function cleanOwn(t, ok) {
+  const tk = tokens(t); if (tk.some(w => badWord(w, ok))) return false;
   // a word split into pieces, like "c unt" or "fu ck": join 2 to 4 neighbors and look for an exact match
   const squeeze = x => x.replace(/(.)\1+/g, '$1');
   for (let i = 0; i < tk.length; i++) for (let n = 2; n <= 4 && i + n <= tk.length; n++) {
     const j = tk.slice(i, i + n).join('');
-    if (WORDS.has(j) || JOINED.has(j) || JOINED.has(squeeze(j))) return false;
+    if ((WORDS.has(j) && !(ok && ok.has(j))) || JOINED.has(j) || JOINED.has(squeeze(j))) return false;
   }
   // letters spaced out one at a time, like "f u c k"
-  let run = ''; for (const w of [...tk, '']) { if (w.length === 1) run += w; else { if (run.length >= 3 && (badWord(run) || ROOTS.some(r => run.includes(r)))) return false; run = ''; } }
+  let run = ''; for (const w of [...tk, '']) { if (w.length === 1) run += w; else { if (run.length >= 3 && (badWord(run, ok) || ROOTS.some(r => run.includes(r)))) return false; run = ''; } }
   return true;
 }
 
@@ -218,7 +223,8 @@ function data() {
   if (v.date) { const [y, m, d] = v.date.split('-').map(Number); const dt = new Date(y, m - 1, d); if (!isNaN(dt)) dateTxt = dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
   let timeTxt = '';
   if (v.time) { const [hh, mm] = v.time.split(':').map(Number); const ap = hh >= 12 ? 'PM' : 'AM'; timeTxt = ((hh % 12) || 12) + ':' + String(mm).padStart(2, '0') + ' ' + ap; }
-  v.noteBad = !!v.note && !cleanOwn(v.note); if (v.noteBad) v.note = '';
+  v.bad = ['name', 'place', 'addr', 'rsvp', 'contact', 'note'].filter(f => v[f] && !cleanOwn(v[f], f === 'name' || f === 'rsvp' ? NAME_OK : null));
+  v.bad.forEach(f => v[f] = ''); if (!v.name) v.N = 'the guest of honor';
   v.line1 = [dateTxt, timeTxt].filter(Boolean).join(' · ');
   v.line2 = [v.place, v.addr].filter(Boolean).join(' · ');
   v.line3 = v.rsvp && v.contact ? 'RSVP to ' + v.rsvp + ' · ' + v.contact : v.rsvp ? 'RSVP to ' + v.rsvp : v.contact ? 'RSVP: ' + v.contact : '';
@@ -478,7 +484,11 @@ function update() {
   buildHeads(v);
   const t = $('f-own').value; state.own = t; $('own-count').textContent = t.length + ' / 30';
   const bad = !!t.trim() && !cleanOwn(t); $('own-msg').hidden = !bad;
-  $('note-msg').hidden = !v.noteBad;
+  ['name', 'place', 'addr', 'rsvp', 'contact', 'note'].forEach(f => $('f-' + f).setAttribute('aria-invalid', String(v.bad.includes(f))));
+  $('fields-msg').hidden = !v.bad.length;
+  const blocked = v.bad.length > 0 || (bad && state.head[state.type] === 'own');
+  ['save', 'share', 'copy'].forEach(id => { const el = $(id); if (el) el.disabled = blocked; });
+  if (blocked) $('status').textContent = 'Fix the highlighted wording to save your invitation.'; else if ($('status').textContent.startsWith('Fix the highlighted')) $('status').textContent = '';
   const h = headline(v);
   render(cx, state.design[state.type], v, h, 2);
   const url = toURL(cv); if (url) $('out').src = url; else { render(cx, state.design[state.type], v, h, 2); $('out').src = toURL(cv) || ''; }
