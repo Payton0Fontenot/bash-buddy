@@ -176,6 +176,7 @@ const HEADS = [
 // Profanity check, word by word. ROOTS are flagged anywhere inside a word; WORDS only as whole words.
 const ROOTS = ['fuck', 'cunt', 'nigg', 'faggot', 'motherf', 'shit'];
 const ROOT_OK = ['shitake', 'shiitake'];
+const JOINED = new Set(['fuck', 'fucks', 'fucked', 'fucker', 'fucking', 'fuckin', 'cunt', 'cunts', 'shit', 'shits', 'shitty', 'nigger', 'niggers', 'nigga', 'niggas', 'faggot', 'faggots', 'motherfucker']);
 const WORDS = new Set(['ass', 'asses', 'asshole', 'assholes', 'dumbass', 'jackass', 'bitch', 'bitches', 'bitchy', 'bastard', 'bastards', 'dick', 'dicks', 'dickhead', 'cock', 'cocks', 'pussy', 'pussies', 'slut', 'sluts', 'slutty', 'whore', 'whores', 'retard', 'retards', 'retarded', 'fag', 'fags', 'porn', 'porno', 'sex', 'sexy', 'penis', 'vagina', 'boob', 'boobs', 'tit', 'tits', 'titty', 'titties', 'wtf', 'stfu', 'fuck', 'fucking', 'shit', 'shitty', 'cunt']);
 
 const state = { type: 'bday', design: { bday: 'frame', kids: 'rainbow' }, head: { bday: 'classic', kids: 'lookwho' }, own: '' };
@@ -192,6 +193,12 @@ function badWord(w) {
 }
 function cleanOwn(t) {
   const tk = tokens(t); if (tk.some(badWord)) return false;
+  // a word split into pieces, like "c unt" or "fu ck": join 2 to 4 neighbors and look for an exact match
+  const squeeze = x => x.replace(/(.)\1+/g, '$1');
+  for (let i = 0; i < tk.length; i++) for (let n = 2; n <= 4 && i + n <= tk.length; n++) {
+    const j = tk.slice(i, i + n).join('');
+    if (WORDS.has(j) || JOINED.has(j) || JOINED.has(squeeze(j))) return false;
+  }
   // letters spaced out one at a time, like "f u c k"
   let run = ''; for (const w of [...tk, '']) { if (w.length === 1) run += w; else { if (run.length >= 3 && (badWord(run) || ROOTS.some(r => run.includes(r)))) return false; run = ''; } }
   return true;
