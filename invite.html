@@ -339,8 +339,9 @@ function berryBg(c, cx, cy) { const g = c.createRadialGradient(W * cx, H * cy, 1
 function bigNumber(c, text, cx, cy, maxW, maxSize, fill, italic) {
   let s = maxSize; c.font = `${italic ? 'italic 800' : '900'} ${s}px ${PF}`;
   const w = c.measureText(text).width; if (w > maxW) s = s * maxW / w;
-  c.font = `${italic ? 'italic 800' : '900'} ${s}px ${PF}`; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillStyle = typeof fill === 'function' ? fill(s) : fill; c.fillText(text, cx, cy + s * 0.04); c.textBaseline = 'alphabetic'; return s;
+  c.font = `${italic ? 'italic 800' : '900'} ${s}px ${PF}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  const mt = c.measureText(text); const asc = mt.actualBoundingBoxAscent || s * 0.7, desc = mt.actualBoundingBoxDescent || 0;
+  c.fillStyle = typeof fill === 'function' ? fill(s) : fill; c.fillText(text, cx, cy + (asc - desc) / 2); return s;
 }
 function balloon(c, x, y, rx, ry, fill, sx, sy) {
   c.beginPath(); c.moveTo(x, y + ry + 6); c.bezierCurveTo(x - 14, y + ry + 60, sx + 18, sy - 70, sx, sy); c.strokeStyle = 'rgba(30,20,51,.45)'; c.lineWidth = 1.4; c.stroke();
@@ -422,7 +423,7 @@ const DRAW = {
     berryBg(c, 0.5, 0.3);
     star(c, 270, 172, 140, 66, '#fff', '#FFD7EA', 10);
     [[70, 96, 20, 9, '#FFB48F'], [470, 86, 16, 7, '#9ED8FF'], [490, 256, 22, 10, '#CDB2FF'], [54, 266, 14, 6, '#FFD1E6']].forEach(([x, y, r, ri, col]) => star(c, x, y, r, ri, col));
-    if (v.A) bigNumber(c, String(v.A), 270, 178, 120, 112, BERRY); else sparkle(c, 270, 176, 40, BERRY);
+    if (v.A) bigNumber(c, String(v.A), 270, 170, 120, 112, BERRY); else sparkle(c, 270, 170, 40, BERRY);
     placeItems(c, textItems(c, v, h, { x: W / 2, align: 'center', maxW: 470, kickColor: '#FFE3F1', headColor: '#fff', headMax: 60, headMax2: 54, numStops: PASTEL, subColor: '#FFE3F1', subSize: 26, det: { main: INK, sub: PLUM, accent: BERRY, maxW: 470, x0: 35, align: 'center', card: '#fff', padX: 20, padY: 20, radius: 22 } }), 318, 632);
     footer(c, '#fff', true);
   }
