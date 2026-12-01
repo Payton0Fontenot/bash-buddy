@@ -27,6 +27,12 @@ window.BBC = {
       where: "entry.753292370"     // Where will you host? (multiple choice with Other)
     }
   },
+  // Party HQ playlists (bashbuddyco.com/party). Paste each share link; empty ones show "soon".
+  playlists: {
+    party:     { spotify: "", apple: "" },  // Bash Buddy Party Mix (clean)
+    afterdark: { spotify: "", apple: "" },  // Bash Buddy After Dark Mix (explicit)
+    kids:      { spotify: "", apple: "" }   // Bash Buddy Kids Mix
+  },
   // Contact page messages save to this Google Form (and its linked Sheet)
   contactForm: {
     action: "https://docs.google.com/forms/d/e/1FAIpQLSdwOkBXb_cGThPJ6dPsFgnlt2XnPoe8w6KO8yn78RUpdmI6lA/formResponse",

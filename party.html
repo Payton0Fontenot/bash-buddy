@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="nophoto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party HQ | Bash Buddy Co.</title>
+<meta name="description" content="Everything for your Birthday Bash in one place: make your invitations, queue the party playlists, and read the game rules.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bash Buddy Co.">
+<meta property="og:title" content="Party HQ | Bash Buddy Co.">
+<meta property="og:description" content="Everything for your Birthday Bash in one place: make your invitations, queue the party playlists, and read the game rules.">
+<meta property="og:url" content="https://www.bashbuddyco.com/party">
+<meta property="og:image" content="https://www.bashbuddyco.com/images/og-image.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bash Buddy Co. The whole party. None of the hassle.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..800&amp;family=Sora:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="ed.css">
+<link rel="stylesheet" href="holo.css">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<meta name="theme-color" content="#2A1457">
+<style>
+/* Party HQ: the page the host guide's QR code opens */
+.phq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink)}
+.phq>section{padding:56px 48px;border-bottom:1px solid var(--ink)}
+.phq>section:nth-child(odd){border-right:1px solid var(--ink)}
+.phq h2{margin:0 0 14px;font-size:clamp(30px,3.2vw,42px);line-height:1.08}
+.phq p{margin:0 0 24px;font-size:16px;line-height:1.7;color:#4A3B63;max-width:460px}
+.phq .eyebrow{display:block;margin-bottom:14px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
+.mixes{display:flex;flex-direction:column}
+.mix{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;padding:18px 0;border-top:1px solid #E3D6EC}
+.mix:last-child{border-bottom:1px solid #E3D6EC}
+.mix b{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:24px;line-height:1.2}
+.mix small{display:block;margin-top:4px;font-size:13px;color:var(--soft)}
+.mix .go{display:flex;gap:8px;flex-wrap:wrap}
+.mix .go a,.mix .go span{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:12px 16px;border:1px solid var(--ink);color:var(--ink);white-space:nowrap}
+.mix .go a:hover{background:var(--ink);color:#fff}
+.mix .go span{border-color:#D9CCE4;color:#9A8BAE}
+.rules{margin:0;padding:0;list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:14px}
+.rules li{counter-increment:r;display:flex;gap:16px;font-size:16px;line-height:1.6}
+.rules li::before{content:counter(r);font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:26px;line-height:1.1;color:var(--pink);min-width:18px}
+.phq .tip{margin-top:20px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:18px;color:var(--ink)}
+@media(max-width:860px){.phq{grid-template-columns:minmax(0,1fr)}.phq>section:nth-child(odd){border-right:0}.phq>section{padding:44px 20px}}
+</style>
+</head>
+<body data-no-motif>
+<div class="announce"><a href="/birthday">First 50 to reserve get $10 off their next box</a></div>
+<header class="nav"><nav class="links nl" aria-label="Main"><a href="birthday.html">Shop</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav><a class="logo" href="index.html"><img class="lmark" src="/images/logo-popper.svg" alt="" width="47" height="48"><span class="lword">Bash Buddy <i>Co.</i></span></a><div class="nr"><a class="pill" href="signup.html">Join The Party!</a></div></header>
+<main class="ap"><section class="shophead"><span class="ap-eye">Party HQ</span><h1>Your party, <i>all in one place.</i></h1><p>Everything that goes with your Birthday Bash box: invitations, playlists and the game rules. Bookmark this page for party day.</p></section>
+<div class="phq"><section><span class="eyebrow">Before the party</span><h2>Send the invitations</h2><p>Pick a design and a headline, add your details, and text it to your guests. It takes a couple of minutes and it&#39;s free.</p><a class="btn" href="/invite">Make your invitation</a></section><section><span class="eyebrow">Party time</span><h2>Queue the music</h2><p>Three playlists, about three hours each. Pick the one that fits your crowd.</p><div class="mixes"><div class="mix" data-mix="party"><div><b>Bash Buddy Party Mix</b><small>Clean · good for any crowd</small></div><div class="go"><span data-svc="spotify">Spotify soon</span><span data-svc="apple">Apple Music soon</span></div></div><div class="mix" data-mix="afterdark"><div><b>Bash Buddy After Dark Mix</b><small>Explicit · grown-ups only</small></div><div class="go"><span data-svc="spotify">Spotify soon</span><span data-svc="apple">Apple Music soon</span></div></div><div class="mix" data-mix="kids"><div><b>Bash Buddy Kids Mix</b><small>Kid-friendly sing-alongs</small></div><div class="go"><span data-svc="spotify">Spotify soon</span><span data-svc="apple">Apple Music soon</span></div></div></div></section><section><span class="eyebrow">Game night</span><h2>How to play Crowd Favorite</h2><p>The write-in party game where the room decides.</p><ol class="rules"><li>The reader draws a card and reads it out loud.</li><li>Everyone, including the reader, writes an answer and folds it.</li><li>The reader shuffles the answers and reads each one aloud.</li><li>On “3, 2, 1,” everyone calls out their favorite. You can’t pick your own.</li><li>The crowd favorite wins the card. Ties go to the guest of honor.</li><li>Pass the deck to the left. The first player to 5 cards wins. If the deck runs out first, whoever has the most cards wins.</li></ol><p class="tip">Out of slips? Any paper works.</p></section><section><span class="eyebrow">After the party</span><h2>The 10-minute takedown</h2><p>Your host guide has the full checklist. The short version: fold the banner and stars into The Bash Stash, carefully pull down the fringe, peel each strip by stretching its tab straight down, and wipe down with the wipes.</p><p>Questions on party day? <a href="/contact" style="color:var(--pink);text-decoration:underline">Contact us</a> and we&#39;ll help.</p></section></div>
+</main>
+<footer class="foot"><div class="fcol"><div class="logo"><img class="lmark" src="/images/logo-popper.svg" alt="" width="47" height="48"><span class="lword">Bash Buddy <i>Co.</i></span></div><p>Themed party boxes for easy hosting.</p><div class="social"><a data-social="instagram" hidden>Instagram</a><a data-social="tiktok" hidden>TikTok</a><a data-social="email" hidden>Email us</a></div></div><nav class="fcol" aria-label="Footer"><a href="birthday.html">Shop</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav><nav class="fcol" aria-label="Policies"><a href="shipping-returns.html">Shipping and returns</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>{const t=new URLSearchParams(location.search).get("topic"),map={"invitation-maker":"The Invitation Maker"},want=map[t];if(want){const o=[...document.querySelectorAll("#t option")].find(x=>x.textContent===want);if(o)o.selected=true;}}</script>
+<script src="site-config.js"></script>
+<script>{const P=(window.BBC||{}).playlists||{};const L={spotify:'Spotify',apple:'Apple Music'};document.querySelectorAll('.mix').forEach(m=>{const cfg=P[m.dataset.mix]||{};m.querySelectorAll('[data-svc]').forEach(el=>{const url=cfg[el.dataset.svc];if(typeof url==='string'&&url.startsWith('https://')){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=L[el.dataset.svc];el.replaceWith(a);}});});}</script>
+
+<script src="app.js"></script>
+</body>
+</html>
