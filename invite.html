@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en" class="nophoto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation Maker | Bash Buddy Co.</title>
+<meta name="description" content="Make a free birthday invitation in minutes. Pick a design and headline, add your details, and text it to your guests.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bash Buddy Co.">
+<meta property="og:title" content="Invitation Maker | Bash Buddy Co.">
+<meta property="og:description" content="Make a free birthday invitation in minutes. Pick a design and headline, add your details, and text it to your guests.">
+<meta property="og:url" content="https://www.bashbuddyco.com/invite">
+<meta property="og:image" content="https://www.bashbuddyco.com/images/og-image.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bash Buddy Co. The whole party. None of the hassle.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="ed.css">
+<link rel="stylesheet" href="holo.css">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<meta name="theme-color" content="#2A1457">
+<style>
+/* Invitation Maker: matches the site's editorial look (square edges, Sora interface, Playfair headlines). */
+.mk{--mk-line:#1B1030;--mk-soft:#6B5A82;--mk-tint:#F6EEFA;padding:40px var(--gut,48px) 72px}
+.mk .mk-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(28px,4vw,64px);max-width:1180px;margin:0 auto}
+.mk .mk-step{margin-top:36px}.mk .mk-step:first-child{margin-top:0}
+.mk .mk-step h2{font-size:26px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+.mk .mk-step h2 small{font-family:'Sora',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--pink)}
+.mk .mk-seg{display:inline-flex;border:1px solid var(--mk-line)}
+.mk .mk-seg button{border:0;background:#fff;color:var(--ink);font:600 12px 'Sora',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 22px;cursor:pointer;min-height:48px;border-radius:0}
+.mk .mk-seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.mk .mk-designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.mk .mk-designs button{border:1px solid #E3D6EC;background:#fff;padding:6px 6px 10px;cursor:pointer;color:var(--ink);font:600 11px 'Sora',sans-serif;letter-spacing:.1em;text-transform:uppercase;display:flex;flex-direction:column;gap:8px;align-items:center;border-radius:0}
+.mk .mk-designs button[aria-pressed=true]{border:2px solid var(--pink);padding:5px 5px 9px}
+.mk .mk-designs img{width:100%;aspect-ratio:4/5;display:block}
+.mk .mk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mk .mk-fields .mk-full{grid-column:1/-1}
+.mk label{display:flex;flex-direction:column;gap:6px;font:600 12px 'Sora',sans-serif;letter-spacing:.06em;color:var(--ink)}
+.mk label em{font-style:normal;font-weight:400;color:var(--mk-soft)}
+.mk input{font:16px 'Sora',sans-serif;color:var(--ink);background:#fff;border:1px solid var(--mk-line);border-radius:0;padding:12px 14px;min-height:48px;width:100%;box-sizing:border-box}
+.mk input:disabled{opacity:.45}
+.mk input:focus-visible,.mk button:focus-visible{outline:3px solid #B865F5;outline-offset:2px}
+.mk .mk-agebox{display:flex;flex-direction:column;gap:10px}
+.mk label.mk-check{flex-direction:row;align-items:center;gap:10px;font-weight:400;font-size:14px;letter-spacing:0;color:var(--mk-soft);cursor:pointer}
+.mk label.mk-check input{width:18px;height:18px;min-height:0;padding:0;accent-color:#D6006F}
+.mk .mk-heads{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.mk .mk-heads label{flex-direction:row;align-items:center;gap:10px;border:1px solid #E3D6EC;padding:12px 14px;background:#fff;cursor:pointer;font:600 17px/1.25 'Playfair Display',Georgia,serif;letter-spacing:0;min-height:54px}
+.mk .mk-heads label:has(input:checked){border-color:var(--pink);background:var(--mk-tint)}
+.mk .mk-heads input{width:18px;height:18px;min-height:0;flex:none;accent-color:#D6006F;padding:0}
+.mk .mk-own{margin-top:12px;display:none;flex-direction:column;gap:6px}
+.mk .mk-own.mk-on{display:flex}
+.mk .mk-own .mk-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mk-soft)}
+.mk #own-count{flex:none;white-space:nowrap}
+.mk .mk-err{color:#B0125F;font-weight:600;font-size:13px;line-height:1.5}
+.mk .mk-err a{color:inherit;text-decoration:underline}
+.mk .mk-msg{margin:8px 0 0}
+.mk .mk-preview{position:sticky;top:24px;align-self:start}
+.mk .mk-card{box-shadow:0 24px 50px -24px rgba(27,16,48,.5);background:#fff}
+.mk .mk-card img{display:block;width:100%;height:auto}
+.mk .mk-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.mk .mk-actions .btn{flex:1 1 140px;text-align:center}
+.mk .mk-status{min-height:22px;margin:12px 0 0;font-size:14px;color:var(--mk-soft);text-align:center}
+@media(max-width:900px){.mk .mk-wrap{grid-template-columns:minmax(0,1fr)}.mk .mk-preview{position:static;order:-1;max-width:440px;width:100%;margin:0 auto}}
+@media(max-width:560px){.mk{padding:28px 20px 56px}.mk .mk-fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-no-motif>
+<div class="announce"><a href="/birthday">First 50 to reserve get $10 off their next box</a></div>
+<header class="nav"><nav class="links nl" aria-label="Main"><a href="birthday.html">Shop</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav><a class="logo" href="index.html"><img class="lmark" src="/images/logo-popper.svg" alt="" width="47" height="48"><span class="lword">Bash Buddy <i>Co.</i></span></a><div class="nr"><a class="pill" href="signup.html">Join The Party!</a></div></header>
+<main class="ap"><section class="shophead"><span class="ap-eye">Invitation maker</span><h1>Make your <i>invitation.</i></h1><p>Pick a design and a headline, add your party details, then share or download your invite to text it to your guests. It&#39;s free.</p></section>
+<div class="mk"><div class="mk-wrap">
+<section>
+
+<div class="mk-step">
+<h2>Party type</h2>
+<div class="mk-seg" role="group" aria-label="Party type">
+<button type="button" id="t-bday" aria-pressed="true">Birthday party</button>
+<button type="button" id="t-kids" aria-pressed="false">Kids party</button>
+</div>
+</div>
+
+<div class="mk-step">
+<h2>Design</h2>
+<div class="mk-designs" id="designs"></div>
+</div>
+
+<div class="mk-step">
+<h2>Party details <small>Sample details are filled in. Replace them with yours.</small></h2>
+<div class="mk-fields">
+<label>Guest of honor’s name<input id="f-name" maxlength="20" autocomplete="off"></label>
+<div class="mk-agebox"><label>Age they’re turning<input id="f-age" inputmode="numeric" maxlength="3" autocomplete="off"></label><label class="mk-check"><input type="checkbox" id="f-noage"> Leave the age off</label></div>
+<label>Date<input id="f-date" type="date"></label>
+<label>Time<input id="f-time" type="time"></label>
+<label>Place name<input id="f-place" maxlength="32" autocomplete="off"></label>
+<label>Address<input id="f-addr" maxlength="40" autocomplete="off"></label>
+<label>RSVP to<input id="f-rsvp" maxlength="20" autocomplete="off"></label>
+<label>RSVP phone or contact<input id="f-contact" maxlength="28" autocomplete="off"></label>
+<div class="mk-full"><label>Note for guests <em>(optional)</em><input id="f-note" maxlength="40" autocomplete="off"></label><p class="mk-err mk-msg" id="note-msg" hidden>Let’s keep it party friendly, so this note is left off the invitation. If you believe this is an error, <a href="/contact?topic=invitation-maker" target="_blank" rel="noopener">contact us here</a>.</p></div>
+</div>
+</div>
+
+<div class="mk-step">
+<h2>Headline</h2>
+<div class="mk-heads" id="heads" role="radiogroup" aria-label="Headline"></div>
+<div class="mk-own" id="own">
+<input id="f-own" maxlength="30" placeholder="Type your headline" autocomplete="off" aria-label="Your own headline">
+<div class="mk-row"><span id="own-msg" class="mk-err" hidden>Let’s keep it party friendly. Try different wording. If you believe this is an error, <a href="/contact?topic=invitation-maker" target="_blank" rel="noopener">contact us here</a>.</span><span id="own-count">0 / 30</span></div>
+</div>
+</div>
+</section>
+
+<aside class="mk-preview" aria-label="Invitation preview">
+<div class="mk-card"><img id="out" alt="Your invitation preview" width="540" height="675"></div>
+<div class="mk-actions">
+<button type="button" class="btn" id="share" hidden>Share</button>
+<button type="button" class="btn" id="save">Download</button>
+<button type="button" class="btn line" id="copy">Copy party details</button>
+</div>
+<p class="mk-status" id="status" role="status"></p>
+
+</aside>
+</div></div>
+</main>
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+<canvas id="mini" width="216" height="270" hidden></canvas>
+<script>
+{
+const LOGO_SVG = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"34.0 -3.0 280.2 289.0\" width=\"280.2\" height=\"289\" role=\"img\" aria-label=\"Bash Buddy Co. logo\">\u003cdefs>\u003clinearGradient id=\"p91\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\u003cstop offset=\"0\" stop-color=\"#FF5FA8\">\u003c/stop>\u003cstop offset=\"0.3\" stop-color=\"#FF9A6B\">\u003c/stop>\u003cstop offset=\"0.55\" stop-color=\"#C77DFF\">\u003c/stop>\u003cstop offset=\"0.8\" stop-color=\"#7C8CFF\">\u003c/stop>\u003cstop offset=\"1\" stop-color=\"#4FC3F7\">\u003c/stop>\u003c/linearGradient>\u003c/defs>\u003cdefs>\u003cclipPath id=\"p92\">\u003cpolygon points=\"40,280 149.00,228.70 91.30,171.00\">\u003c/polygon>\u003c/clipPath>\u003clinearGradient id=\"p93\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop offset=\"0\" stop-color=\"#3A2470\">\u003c/stop>\u003cstop offset=\"1\" stop-color=\"#1E1433\">\u003c/stop>\u003c/linearGradient>\u003c/defs>\u003cpolygon points=\"40,280 149.00,228.70 91.30,171.00\" fill=\"url(#p91)\">\u003c/polygon>\u003cg clip-path=\"url(#p92)\">\u003cpath d=\"M89.2 261.2 C84.7 265.8 54.2 235.3 58.8 230.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4.9\" stroke-linecap=\"butt\">\u003c/path>\u003cpath d=\"M124.4 247.8 C116.6 255.6 64.4 203.4 72.2 195.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4.9\" stroke-linecap=\"butt\">\u003c/path>\u003c/g>\u003cellipse cx=\"121.0\" cy=\"199.0\" rx=\"41\" ry=\"11.5\" fill=\"url(#p93)\" stroke=\"url(#p91)\" stroke-width=\"3.5\" transform=\"rotate(45 121.0 199.0)\">\u003c/ellipse>\u003cpath d=\"M245.54197903207972 32.17743416453703Q261.5051003001938 29.933963777060768 269.10811225525276 33.59142317003166Q276.7111242103117 37.24888256300255 277.8328594040498 45.230443197059614Q278.77366956653987 51.92465534175264 275.0640199912573 58.22222630432272Q271.3543704159747 64.5197972668928 263.5022415741655 69.36475316469287Q255.65011273235626 74.20970906249293 244.02570399476753 76.49980109153253Q259.51007087338564 74.58617041442832 268.39834399074584 78.98194122183077Q277.2866171081061 83.37771202923321 278.4626298112187 91.74547721009948Q279.4034399737087 98.43968935479249 276.99122880288394 104.16108448774287Q274.57901763205916 109.88247962069325 269.35690694188384 114.29217177996654Q264.1347962517085 118.70186393923984 256.2777958124624 121.64397952121243Q248.4207953732162 124.58609510318503 238.6369468540495 125.96112534067048Q234.90363623489378 126.48580793128993 229.6627360982822 127.02545203444006Q224.4218359616706 127.5650961375902 215.92533593186795 128.75920134382756Q212.57822985952143 129.22960642507257 208.59649579405533 129.85484144640986Q204.6147617285892 130.48007646774712 200.89049736099588 131.06912648283475Q197.16623299340256 131.6581764979224 194.60962851779928 132.148761409355L194.76271785104873 129.50169441812767Q199.10351770863684 128.62907961401137 201.44092481967968 127.51291296102158Q203.77833193072252 126.3967463080318 204.8687502127764 123.88050149280363Q205.9591684948303 121.36425667757545 206.46645202276483 116.56696958774164L214.48557053246515 50.326274102810444Q214.95458172708732 46.19075376078345 214.68423784374656 43.80011280389757Q214.4138939604058 41.40947184701169 212.39345237426707 40.577566926361975Q210.37301078812834 39.74566200571226 205.33425917648378 40.32253477864339L205.6160833586696 37.65737528429126Q208.20887284052253 37.42426007073149 211.88686228677244 36.972991156142655Q215.56485173302235 36.52172224155382 219.5646783016133 36.02522206915295Q223.56450487020425 35.52872189675209 226.65414124467793 35.09450182175668Q233.09088369149814 34.189876665516266 237.2566737788065 33.47313546502358Q241.4224638661148 32.7563942645309 245.54197903207972 32.17743416453703ZM233.8152912684165 79.51011203187888 229.76745968025398 113.2922265221513Q229.48563549806812 115.95738601650342 229.50755593509848 118.44857940410712Q229.52947637212884 120.93977279171082 230.91424630161657 122.3861258752926Q232.2990162311043 123.83247895887438 235.90359200132363 123.32588887137973Q242.72653899495305 122.36698620576487 246.93790706029336 117.77115069758663Q251.14927512563364 113.1753151894084 252.90180687571433 106.49641127746602Q254.654338625795 99.81750736552364 253.6592509539305 92.7370906740214Q253.06219835081183 88.48884065912009 251.27730602551554 85.12955734461706Q249.4924137002193 81.77027403011402 246.22393962156025 79.99790917006575Q242.9554655429012 78.22554431001747 237.93480643438144 78.931151931885ZM234.02265811104036 77.24924958746077 237.24102933445047 76.79693700934055Q244.3214460259527 75.80184933747609 248.44130791213757 71.02195780745564Q252.56116979832245 66.2420662774352 254.0844142687489 59.33283142230723Q255.60765873917535 52.42359656717926 254.6125710673109 45.34317987567702Q253.88887094231856 40.193785918220854 251.68959165199448 37.15529606252746Q249.49031236167042 34.11680620683407 244.46965325315063 34.8224138287016Q241.12254718080413 35.29281890994662 239.8310240373146 37.31221683255398Q238.53950089382508 39.33161475516134 237.9013951898914 45.06623079379962Z\" fill=\"#D6006F\">\u003c/path>\u003cpath d=\"M185.54197903207972 83.17743416453703Q201.50510030019385 80.93396377706077 209.10811225525276 84.59142317003166Q216.7111242103117 88.24888256300255 217.83285940404983 96.23044319705961Q218.77366956653987 102.92465534175264 215.06401999125728 109.22222630432272Q211.35437041597473 115.5197972668928 203.5022415741655 120.36475316469287Q195.65011273235626 125.20970906249293 184.02570399476753 127.49980109153253Q199.51007087338564 125.58617041442832 208.39834399074587 129.98194122183077Q217.2866171081061 134.3777120292332 218.46262981121868 142.74547721009947Q219.4034399737087 149.4396893547925 216.99122880288394 155.16108448774287Q214.5790176320592 160.88247962069326 209.35690694188384 165.29217177996657Q204.1347962517085 169.70186393923984 196.27779581246236 172.64397952121243Q188.4207953732162 175.58609510318502 178.6369468540495 176.96112534067046Q174.90363623489378 177.4858079312899 169.6627360982822 178.02545203444004Q164.4218359616706 178.5650961375902 155.92533593186795 179.75920134382756Q152.57822985952143 180.22960642507257 148.59649579405533 180.85484144640986Q144.6147617285892 181.48007646774712 140.89049736099588 182.06912648283475Q137.16623299340256 182.6581764979224 134.60962851779928 183.148761409355L134.76271785104873 180.50169441812767Q139.10351770863684 179.62907961401137 141.44092481967968 178.51291296102158Q143.77833193072252 177.3967463080318 144.8687502127764 174.88050149280363Q145.9591684948303 172.36425667757547 146.46645202276483 167.56696958774162L154.48557053246515 101.32627410281044Q154.95458172708732 97.19075376078345 154.68423784374656 94.80011280389758Q154.4138939604058 92.40947184701169 152.39345237426707 91.57756692636198Q150.37301078812834 90.74566200571226 145.33425917648378 91.32253477864339L145.6160833586696 88.65737528429126Q148.20887284052253 88.42426007073149 151.88686228677244 87.97299115614265Q155.56485173302235 87.52172224155382 159.5646783016133 87.02522206915296Q163.56450487020425 86.52872189675209 166.65414124467793 86.09450182175668Q173.09088369149814 85.18987666551627 177.2566737788065 84.47313546502357Q181.4224638661148 83.7563942645309 185.54197903207972 83.17743416453703ZM173.8152912684165 130.51011203187886 169.76745968025398 164.29222652215128Q169.48563549806812 166.95738601650342 169.50755593509848 169.44857940410714Q169.52947637212884 171.93977279171082 170.91424630161657 173.38612587529258Q172.2990162311043 174.83247895887436 175.90359200132363 174.32588887137973Q182.72653899495305 173.36698620576487 186.93790706029336 168.77115069758662Q191.14927512563364 164.1753151894084 192.90180687571433 157.496411277466Q194.654338625795 150.81750736552362 193.6592509539305 143.7370906740214Q193.06219835081183 139.4888406591201 191.27730602551554 136.12955734461707Q189.4924137002193 132.77027403011402 186.22393962156025 130.99790917006575Q182.9554655429012 129.22554431001748 177.93480643438144 129.93115193188498ZM174.02265811104036 128.24924958746078 177.24102933445047 127.79693700934055Q184.3214460259527 126.80184933747609 188.44130791213757 122.02195780745564Q192.56116979832245 117.2420662774352 194.0844142687489 110.33283142230724Q195.60765873917535 103.42359656717926 194.6125710673109 96.34317987567702Q193.88887094231856 91.19378591822085 191.68959165199448 88.15529606252747Q189.49031236167042 85.11680620683407 184.46965325315063 85.8224138287016Q181.12254718080413 86.29281890994662 179.8310240373146 88.31221683255399Q178.53950089382508 90.33161475516134 177.9013951898914 96.06623079379962Z\" fill=\"#1E1433\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\">\u003c/path>\u003crect x=\"108\" y=\"66.5\" width=\"20\" height=\"7\" rx=\"2\" fill=\"#FF5FA8\" transform=\"rotate(-35 118 70)\">\u003c/rect>\u003ccircle cx=\"138\" cy=\"38\" r=\"5\" fill=\"#4FC3F7\">\u003c/circle>\u003crect x=\"190\" y=\"14\" width=\"12\" height=\"12\" fill=\"#C77DFF\" transform=\"rotate(20 196 20)\">\u003c/rect>\u003cpath d=\"M288 3 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z\" fill=\"#7C8CFF\">\u003c/path>\u003cpath d=\"M170 43 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z\" fill=\"#FF5FA8\">\u003c/path>\u003ccircle cx=\"290\" cy=\"92\" r=\"5\" fill=\"#4FC3F7\">\u003c/circle>\u003ccircle cx=\"268\" cy=\"150\" r=\"5\" fill=\"#4FC3F7\">\u003c/circle>\u003ccircle cx=\"280\" cy=\"184\" r=\"6\" fill=\"#FF5FA8\">\u003c/circle>\u003crect x=\"234\" y=\"166.5\" width=\"20\" height=\"7\" rx=\"2\" fill=\"#FF9A6B\" transform=\"rotate(40 244 170)\">\u003c/rect>\u003crect x=\"216\" y=\"200\" width=\"12\" height=\"12\" fill=\"#7C8CFF\" transform=\"rotate(10 222 206)\">\u003c/rect>\u003crect x=\"288\" y=\"124.5\" width=\"20\" height=\"7\" rx=\"2\" fill=\"#C77DFF\" transform=\"rotate(-20 298 128)\">\u003c/rect>\u003c/svg>";
+const W = 540, H = 675;
+const PF = '"Playfair Display", Georgia, serif', IN = 'Inter, system-ui, sans-serif';
+const INK = '#1E1433', BERRY = '#D6006F', PLUM = '#5B4A6E';
+const PINK = '#FF4FA0', ORANGE = '#FF8A5C', LAV = '#B865F5', BLUE = '#33ABE3', VIOLET = '#6F7FF5';
+const SHINE = [[0, '#FF4FA0'], [0.25, '#FF8A5C'], [0.55, '#B865F5'], [0.78, '#6F7FF5'], [1, '#33ABE3']];
+const PASTEL = [[0, '#FFFFFF'], [0.3, '#FFD7EA'], [0.62, '#E3D2FF'], [1, '#CDEBFF']];
+const HOLO = [[0, '#FF7DB8'], [0.45, '#C08BFF'], [1, '#5FC1F2']];
+const $ = id => document.getElementById(id);
+
+const SAMPLES = {
+  bday: { name: 'Jordan', age: '22', date: '2027-03-13', time: '19:00', place: 'The Lofts, Unit 4B', addr: '123 Main St', rsvp: 'Alex', contact: '(970) 555-0123', note: 'Wear something sparkly.' },
+  kids: { name: 'Maya', age: '7', date: '2027-04-03', time: '14:00', place: 'The Park Pavilion', addr: '456 Elm Ave', rsvp: 'Sam', contact: '(970) 555-0145', note: 'Wear your party shoes!' }
+};
+const FIELDS = ['name', 'age', 'date', 'time', 'place', 'addr', 'rsvp', 'contact', 'note'];
+
+const DESIGNS = {
+  bday: [['frame', 'Berry frame'], ['candles', 'Number candles'], ['balloons', 'Balloons'], ['spotlight', 'Berry spotlight']],
+  kids: [['rainbow', 'Rainbow'], ['bunch', 'Balloon bunch'], ['star', 'Star']]
+};
+
+// Headlines: lines split by |, {N} name, {P} possessive name, {A} age (holo), {O} ordinal (holo)
+const HEADS = [
+  { id: 'classic', t: '{P}|{O} Birthday', alt: '{P}|Birthday', kick: 'You’re invited to', name: true, types: ['bday', 'kids'] },
+  { id: 'celebrating', t: 'Celebrating|{A}', needA: true, types: ['bday'] },
+  { id: 'officially', t: 'Officially {A}', needA: true, types: ['bday'] },
+  { id: 'thriving', t: '{A} and|Thriving', needA: true, types: ['bday'] },
+  { id: 'level', t: 'Level {A}|Unlocked', needA: true, types: ['bday'] },
+  { id: 'lap', t: 'Another Lap|Around the Sun', types: ['bday'] },
+  { id: 'partylike', t: 'Party Like It’s|{P} Birthday', kick: 'You’re invited to', name: true, types: ['bday'] },
+  { id: 'bigday', t: '{P}|Big Day', kick: 'You’re invited to', name: true, types: ['bday'] },
+  { id: 'celebration', t: 'A Birthday|Celebration for {N}', kick: 'You’re invited to', name: true, types: ['bday'] },
+  { id: 'era', t: 'In My {A}|Era', needA: true, types: ['bday'] },
+  { id: 'cheers', t: 'Cheers to|{A} Years', needA: true, types: ['bday'] },
+  { id: 'cake', t: 'Here for|the Cake', types: ['bday'] },
+  { id: 'feeling', t: 'Feeling {A}', needA: true, only: 22, types: ['bday'] },
+  { id: 'sweet', t: 'Sweet {A}', needA: true, only: 16, types: ['bday'] },
+  { id: 'finally', t: 'Finally {A}', needA: true, only: 21, types: ['bday'] },
+  { id: 'lookwho', t: 'Look Who’s {A}!', needA: true, types: ['kids'] },
+  { id: 'lucky', t: 'Lucky|Number {A}', needA: true, types: ['kids'] },
+  { id: 'letsparty', t: 'Let’s Party,|{N} Is {A}!', needA: true, kick: 'You’re invited', name: true, types: ['kids'] }
+];
+// Profanity check, word by word. ROOTS are flagged anywhere inside a word; WORDS only as whole words.
+const ROOTS = ['fuck', 'cunt', 'nigg', 'faggot', 'motherf', 'shit'];
+const ROOT_OK = ['shitake', 'shiitake'];
+const WORDS = new Set(['ass', 'asses', 'asshole', 'assholes', 'dumbass', 'jackass', 'bitch', 'bitches', 'bitchy', 'bastard', 'bastards', 'dick', 'dicks', 'dickhead', 'cock', 'cocks', 'pussy', 'pussies', 'slut', 'sluts', 'slutty', 'whore', 'whores', 'retard', 'retards', 'retarded', 'fag', 'fags', 'porn', 'porno', 'sex', 'sexy', 'penis', 'vagina', 'boob', 'boobs', 'tit', 'tits', 'titty', 'titties', 'wtf', 'stfu', 'fuck', 'fucking', 'shit', 'shitty', 'cunt']);
+
+const state = { type: 'bday', design: { bday: 'frame', kids: 'rainbow' }, head: { bday: 'classic', kids: 'lookwho' }, own: '' };
+
+function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+function possessive(n) { return /s$/i.test(n) ? n + '’' : n + '’s'; }
+function tokens(t) { return t.toLowerCase().replace(/[’']/g, '').replace(/0/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/[4@]/g, 'a').replace(/[5$]/g, 's').replace(/7/g, 't').split(/[^a-z*]+/).filter(Boolean); }
+function badWord(w) {
+  const squeezed = w.replace(/(.)\1+/g, '$1');
+  if ((ROOTS.some(r => w.includes(r)) || ['fuck', 'cunt', 'shit', 'motherf'].some(r => squeezed.includes(r))) && !ROOT_OK.includes(w)) return true;
+  if (WORDS.has(w)) return true;
+  if (w.includes('*') && w.replace(/\*/g, '').length >= 1) { const re = new RegExp('^' + w.replace(/\*/g, '[a-z]') + '$'); return [...WORDS].some(x => re.test(x)); }
+  return false;
+}
+function cleanOwn(t) {
+  const tk = tokens(t); if (tk.some(badWord)) return false;
+  // letters spaced out one at a time, like "f u c k"
+  let run = ''; for (const w of [...tk, '']) { if (w.length === 1) run += w; else { if (run.length >= 3 && (badWord(run) || ROOTS.some(r => run.includes(r)))) return false; run = ''; } }
+  return true;
+}
+
+function data() {
+  const v = {}; FIELDS.forEach(f => v[f] = $('f-' + f).value.trim());
+  const ageN = $('f-noage').checked ? NaN : parseInt(v.age, 10);
+  v.A = Number.isFinite(ageN) && ageN > 0 && ageN < 130 ? ageN : null;
+  v.N = v.name || 'the guest of honor';
+  let dateTxt = '';
+  if (v.date) { const [y, m, d] = v.date.split('-').map(Number); const dt = new Date(y, m - 1, d); if (!isNaN(dt)) dateTxt = dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+  let timeTxt = '';
+  if (v.time) { const [hh, mm] = v.time.split(':').map(Number); const ap = hh >= 12 ? 'PM' : 'AM'; timeTxt = ((hh % 12) || 12) + ':' + String(mm).padStart(2, '0') + ' ' + ap; }
+  v.noteBad = !!v.note && !cleanOwn(v.note); if (v.noteBad) v.note = '';
+  v.line1 = [dateTxt, timeTxt].filter(Boolean).join(' · ');
+  v.line2 = [v.place, v.addr].filter(Boolean).join(' · ');
+  v.line3 = v.rsvp && v.contact ? 'RSVP to ' + v.rsvp + ' · ' + v.contact : v.rsvp ? 'RSVP to ' + v.rsvp : v.contact ? 'RSVP: ' + v.contact : '';
+  return v;
+}
+
+function available(v) {
+  return HEADS.filter(h => h.types.includes(state.type) && (!h.needA || v.A) && (!h.only || v.A === h.only));
+}
+
+function parseLines(tpl, v) {
+  return tpl.split('|').map(line => {
+    const segs = []; const re = /\{([NPAO])\}/g; let last = 0, m;
+    while ((m = re.exec(line))) {
+      if (m.index > last) segs.push({ t: line.slice(last, m.index) });
+      const k = m[1];
+      if (k === 'N') segs.push({ t: v.N });
+      else if (k === 'P') segs.push({ t: possessive(v.N) });
+      else if (k === 'A') segs.push({ t: String(v.A), g: true });
+      else segs.push({ t: ordinal(v.A), g: true });
+      last = re.lastIndex;
+    }
+    if (last < line.length) segs.push({ t: line.slice(last) });
+    return segs;
+  });
+}
+
+function headline(v) {
+  const id = state.head[state.type];
+  if (id === 'own') {
+    const t = state.own.trim();
+    if (t && cleanOwn(t)) return { own: t, kick: 'You’re invited', sub: v.name ? 'Join us to celebrate ' + v.name : '' };
+  }
+  const list = available(v);
+  const h = list.find(x => x.id === id) || list[0];
+  const tpl = h.id === 'classic' && !v.A ? h.alt : h.t;
+  return { lines: parseLines(tpl, v), kick: h.kick || 'You’re invited', sub: h.name || !v.name ? '' : 'Join us to celebrate ' + v.name };
+}
+
+/* ---------- drawing helpers ---------- */
+function lin(c, x0, y0, x1, y1, stops) { const g = c.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; }
+function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+function sparkle(c, x, y, r, fill) { c.beginPath(); c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r); c.closePath(); c.fillStyle = fill; c.fill(); }
+function star(c, x, y, r, ri, fill, stroke, sw) { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? ri : r; c.lineTo(x + q * Math.cos(a), y + q * Math.sin(a)); } c.closePath(); if (stroke) { c.lineJoin = 'round'; c.lineWidth = sw; c.strokeStyle = stroke; c.stroke(); } c.fillStyle = fill; c.fill(); }
+function spaced(c, text, x, y, sp, align) {
+  const chars = [...text]; const w = chars.reduce((s, ch) => s + c.measureText(ch).width, 0) + sp * (chars.length - 1);
+  let cx = align === 'center' ? x - w / 2 : x; c.textAlign = 'left';
+  chars.forEach(ch => { c.fillText(ch, cx, y); cx += c.measureText(ch).width + sp; });
+}
+function segFont(seg, size) { return seg.g ? `italic 800 ${size}px ${PF}` : `900 ${size}px ${PF}`; }
+function lineWidth(c, segs, size) { return segs.reduce((s, seg) => { c.font = segFont(seg, size); return s + c.measureText(seg.t).width + (seg.g ? size * 0.12 : 0); }, 0); }
+function wrapWords(c, text, font, maxW) {
+  c.font = font; const words = text.split(/\s+/); const out = []; let cur = '';
+  words.forEach(wd => { const t = cur ? cur + ' ' + wd : wd; if (c.measureText(t).width <= maxW || !cur) cur = t; else { out.push(cur); cur = wd; } });
+  if (cur) out.push(cur); return out;
+}
+// Fit plain text into at most maxLines lines, shrinking from size down to min.
+function fitPlain(c, text, fontFn, size, min, maxW, maxLines) {
+  for (let s = size; s >= min; s -= 1) { const lines = wrapWords(c, text, fontFn(s), maxW); if (lines.length <= maxLines && lines.every(l => { c.font = fontFn(s); return c.measureText(l).width <= maxW; })) return { s, lines }; }
+  return { s: min, lines: wrapWords(c, text, fontFn(min), maxW).slice(0, maxLines) };
+}
+
+/* Text column: kicker, headline, sub, rule, details. Returns a list of items with heights, drawn centered between y0 and y1. */
+function textItems(c, v, h, o) {
+  const items = [], maxW = o.maxW;
+  if (o.kicker !== false && h.kick) {
+    if (o.kickStyle === 'serif') items.push({ h: o.kickSerif * 1.2, gap: 6, draw: y => { c.font = `italic 700 ${o.kickSerif}px ${PF}`; c.fillStyle = o.kickColor; c.textAlign = o.align; c.fillText(h.kick, o.x, y + o.kickSerif * 0.9); } });
+    else items.push({ h: 16, gap: 14, draw: y => { c.font = `700 13px ${IN}`; c.fillStyle = o.kickColor; spaced(c, h.kick.toUpperCase(), o.x, y + 12, 3.6, o.align); } });
+  }
+  // headline
+  if (h.own) {
+    const f = fitPlain(c, h.own, s => `900 ${s}px ${PF}`, o.headMax, 30, maxW, 3);
+    const lh = f.s * 1.02;
+    items.push({ h: lh * f.lines.length, gap: 10, draw: y => { c.font = `900 ${f.s}px ${PF}`; c.fillStyle = o.headColor; c.textAlign = o.align; f.lines.forEach((l, i) => c.fillText(l, o.x, y + f.s * 0.86 + i * lh)); } });
+  } else {
+    const fits = h.lines.map(l => Math.max(28, Math.min(o.headMax, maxW * 100 / lineWidth(c, l, 100))));
+    const base = Math.min(...fits);
+    const sizes = fits.map(f => Math.min(f, base * 1.45));
+    const tops = []; let acc = 0; sizes.forEach(sz => { tops.push(acc); acc += sz * 1.02; });
+    items.push({ h: acc, gap: 10, draw: y => {
+      h.lines.forEach((segs, i) => {
+        const size = sizes[i]; const w = lineWidth(c, segs, size); let x = o.align === 'center' ? o.x - w / 2 : o.x; const by = y + tops[i] + size * 0.86;
+        segs.forEach(seg => {
+          c.font = segFont(seg, size); c.textAlign = 'left'; const sw = c.measureText(seg.t).width;
+          if (seg.g) { x += size * 0.04; c.fillStyle = lin(c, x, by - size * 0.7, x + sw, by, o.numStops); c.fillText(seg.t, x, by); x += sw + size * 0.08; }
+          else { c.fillStyle = o.headColor; c.fillText(seg.t, x, by); x += sw; }
+        });
+      });
+    } });
+  }
+  if (h.sub && o.sub !== false) {
+    const f = fitPlain(c, h.sub, s => `italic 700 ${s}px ${PF}`, o.subSize || 24, 16, maxW, 1);
+    items.push({ h: f.s * 1.25, gap: 0, draw: y => { c.font = `italic 700 ${f.s}px ${PF}`; c.fillStyle = o.subColor; c.textAlign = o.align; c.fillText(f.lines[0], o.x, y + f.s); } });
+  }
+  if (o.rule) items.push({ h: 4, gap: 20, pad: 22, draw: y => { const w = 64, x = o.align === 'center' ? o.x - w / 2 : o.x; rr(c, x, y, w, 4, 2); c.fillStyle = typeof o.rule === 'string' ? o.rule : lin(c, x, y, x + w, y, SHINE); c.fill(); } });
+  if (o.details !== false) items.push(detailsItem(c, v, o.det));
+  return items;
+}
+function detailsItem(c, v, d) {
+  const rows = [];
+  if (v.line1) rows.push({ t: v.line1, f: s => `700 ${s}px ${IN}`, s: 18, col: d.main, gapBefore: 0 });
+  if (v.line2) rows.push({ t: v.line2, f: s => `500 ${s}px ${IN}`, s: 16, col: d.sub, gapBefore: 4 });
+  if (v.line3) rows.push({ t: v.line3, f: s => `600 ${s}px ${IN}`, s: 15, col: d.main, gapBefore: 12 });
+  if (v.note) rows.push({ t: v.note, f: s => `italic 700 ${s}px ${PF}`, s: 18, col: d.accent, gapBefore: 4 });
+  const innerW = d.maxW - (d.card ? d.padX * 2 : 0);
+  let total = 0;
+  rows.forEach(r => { r.fit = fitPlain(c, r.t, r.f, r.s, 12, innerW, 2); r.lh = r.fit.s * 1.4; total += r.gapBefore + r.lh * r.fit.lines.length; });
+  const ph = d.card ? d.padY * 2 : 0;
+  return { h: total + ph, gap: 0, pad: d.card ? 26 : 0, draw: y => {
+    if (d.card) { rr(c, d.x0, y, d.maxW, total + ph, d.radius); c.fillStyle = d.card; c.fill(); }
+    let yy = y + (d.card ? d.padY : 0);
+    const x = d.align === 'center' ? d.x0 + d.maxW / 2 : d.x0 + (d.card ? d.padX : 0);
+    rows.forEach(r => { yy += r.gapBefore; c.font = r.f(r.fit.s); c.fillStyle = r.col; c.textAlign = d.align; r.fit.lines.forEach(l => { c.fillText(l, x, yy + r.fit.s * 1.05); yy += r.lh; }); });
+  } };
+}
+function placeItems(c, items, y0, y1) {
+  let total = 0; items.forEach((it, i) => { total += it.h + (i < items.length - 1 ? (it.gap + (items[i + 1].pad || 0)) : 0); });
+  let y = y0 + Math.max(0, (y1 - y0 - total) / 2);
+  items.forEach((it, i) => { if (i > 0) y += items[i - 1].gap + (it.pad || 0); it.draw(y); y += it.h; });
+}
+let logoImg = null;
+function footer(c, color, circle) {
+  c.font = `500 10.5px ${IN}`; const t = 'bashbuddyco.com'; const tw = c.measureText(t).width; const lw = circle ? 18 : 14; const gap = 6;
+  const x = W / 2 - (lw + gap + tw) / 2, y = H - 24;
+  if (circle) { c.beginPath(); c.arc(x + 9, y, 9, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); }
+  if (logoImg && logoImg.complete && logoImg.naturalWidth) { const s = circle ? 12 : 14; c.drawImage(logoImg, x + (lw - s) / 2, y - s * 1.03 / 2, s, s * 1.03); }
+  c.fillStyle = color; c.textAlign = 'left'; c.fillText(t, x + lw + gap, y + 4);
+}
+function berryBg(c, cx, cy) { const g = c.createRadialGradient(W * cx, H * cy, 10, W * cx, H * cy, H * 0.85); g.addColorStop(0, '#E8288A'); g.addColorStop(0.55, '#D6006F'); g.addColorStop(1, '#B8005F'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+function bigNumber(c, text, cx, cy, maxW, maxSize, fill, italic) {
+  let s = maxSize; c.font = `${italic ? 'italic 800' : '900'} ${s}px ${PF}`;
+  const w = c.measureText(text).width; if (w > maxW) s = s * maxW / w;
+  c.font = `${italic ? 'italic 800' : '900'} ${s}px ${PF}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = typeof fill === 'function' ? fill(s) : fill; c.fillText(text, cx, cy + s * 0.04); c.textBaseline = 'alphabetic'; return s;
+}
+function balloon(c, x, y, rx, ry, fill, sx, sy) {
+  c.beginPath(); c.moveTo(x, y + ry + 6); c.bezierCurveTo(x - 14, y + ry + 60, sx + 18, sy - 70, sx, sy); c.strokeStyle = 'rgba(30,20,51,.45)'; c.lineWidth = 1.4; c.stroke();
+  c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fillStyle = fill; c.fill();
+  c.beginPath(); c.moveTo(x - 6, y + ry + 7); c.lineTo(x + 6, y + ry + 7); c.lineTo(x, y + ry - 2); c.closePath(); c.fill();
+  c.save(); c.translate(x - rx * 0.36, y - ry * 0.4); c.rotate(-0.44); c.beginPath(); c.ellipse(0, 0, rx * 0.21, ry * 0.29, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,.55)'; c.fill(); c.restore();
+}
+
+/* ---------- designs ---------- */
+const DRAW = {
+  frame(c, v, h) {
+    c.fillStyle = BERRY; c.fillRect(0, 0, W, H); rr(c, 18, 18, W - 36, H - 36, 26); c.fillStyle = '#fff'; c.fill();
+    const g = lin(c, 0, 0, W, H, HOLO);
+    [[88, 94, 22, g], [122, 70, 11, g], [64, 138, 8, BERRY], [488, 618, 22, g], [454, 642, 11, g], [512, 574, 8, BERRY], [488, 110, 9, '#C08BFF'], [84, 608, 9, '#5FC1F2']].forEach(a => sparkle(c, ...a));
+    placeItems(c, textItems(c, v, h, { x: W / 2, align: 'center', maxW: 420, kickColor: BERRY, headColor: INK, headMax: 100, headMax2: 92, numStops: SHINE, subColor: PLUM, rule: true, det: { main: INK, sub: PLUM, accent: BERRY, maxW: 420, x0: 60, align: 'center' } }), 60, 600);
+    footer(c, PLUM);
+  },
+  candles(c, v, h) {
+    berryBg(c, 0.5, 0.35);
+    const ox = 70, oy = 22, top = 178, plate = 266;
+    c.save(); c.translate(ox, oy);
+    c.lineWidth = 3.5; c.strokeStyle = '#fff'; rr(c, 58, top, 284, plate - top, 16); c.stroke();
+    c.beginPath(); c.moveTo(58, top + 26); for (let i = 0; i < 6; i++) c.quadraticCurveTo(58 + i * 47.33 + 23.67, top + 26 + (i % 2 ? -18 : 18), 58 + (i + 1) * 47.33, top + 26); c.strokeStyle = '#FFD7EA'; c.lineCap = 'round'; c.stroke();
+    c.beginPath(); c.moveTo(18, plate); c.lineTo(382, plate); c.strokeStyle = '#fff'; c.stroke();
+    [[104, '#CDEBFF'], [168, '#E3D2FF'], [232, '#FFD7EA'], [296, '#CDEBFF']].forEach(([x, col]) => { c.beginPath(); c.arc(x, top + 61, 5, 0, Math.PI * 2); c.fillStyle = col; c.fill(); });
+    const flame = (x, yb) => { c.beginPath(); c.moveTo(x, yb - 34); c.bezierCurveTo(x + 13, yb - 17, x + 11, yb - 3, x, yb); c.bezierCurveTo(x - 11, yb - 3, x - 13, yb - 17, x, yb - 34); c.fillStyle = lin(c, x, yb - 34, x, yb, [[0, '#FFE3F1'], [1, '#FFB48F']]); c.fill(); };
+    if (v.A) {
+      const txt = String(v.A); let s = 128; c.font = `900 ${s}px ${PF}`; const sp = s * 0.1;
+      let tw = [...txt].reduce((a, ch) => a + c.measureText(ch).width, 0) + sp * (txt.length - 1);
+      if (tw > 260) { s = s * 260 / tw; c.font = `900 ${s}px ${PF}`; tw = 260; }
+      const sp2 = s * 0.1; let x = 200 - tw / 2; const base = top - 4;
+      c.textAlign = 'left';
+      [...txt].forEach(ch => { const cw = c.measureText(ch).width; const capTop = base - s * 0.72;
+        c.beginPath(); c.moveTo(x + cw / 2, capTop - 4); c.lineTo(x + cw / 2, capTop - 16); c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke(); flame(x + cw / 2, capTop - 16);
+        c.fillStyle = lin(c, x, base - s * 0.72, x + cw, base, PASTEL); c.fillText(ch, x, base); x += cw + sp2; });
+    } else {
+      [150, 200, 250].forEach(x => { rr(c, x - 7, top - 70, 14, 70, 4); c.fillStyle = lin(c, x - 7, 0, x + 7, 0, PASTEL); c.fill(); c.beginPath(); c.moveTo(x, top - 70); c.lineTo(x, top - 80); c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke(); flame(x, top - 80); });
+    }
+    [[26, 70, 15, '#fff'], [372, 112, 12, '#FFD7EA'], [372, 40, 7, '#CDEBFF'], [36, 150, 8, '#E3D2FF']].forEach(a => sparkle(c, ...a));
+    c.restore();
+    placeItems(c, textItems(c, v, h, { x: W / 2, align: 'center', maxW: 450, kicker: false, headColor: '#fff', headMax: 80, headMax2: 64, numStops: PASTEL, subColor: '#FFE3F1', subSize: 24, rule: lin(c, W / 2 - 32, 0, W / 2 + 32, 0, PASTEL), det: { main: '#fff', sub: '#FFE3F1', accent: '#FFE3F1', maxW: 450, x0: 45, align: 'center' } }), 304, 632);
+    footer(c, '#fff', true);
+  },
+  balloons(c, v, h) {
+    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+    const g = lin(c, 340, 40, 450, 180, HOLO);
+    balloon(c, 392, 112, 50, 60, g, 470, 330); balloon(c, 468, 150, 44, 53, BERRY, 470, 330); balloon(c, 430, 64, 38, 46, '#C9A8FF', 470, 330);
+    const s = lin(c, 0, 0, W, H, HOLO); sparkle(c, 70, 70, 16, s); sparkle(c, 102, 104, 8, BERRY); sparkle(c, 470, 600, 14, s);
+    placeItems(c, textItems(c, v, h, { x: 40, align: 'left', maxW: 400, kickColor: BERRY, headColor: INK, headMax: 94, headMax2: 86, numStops: SHINE, subColor: BERRY, det: { main: INK, sub: PLUM, accent: BERRY, maxW: 460, x0: 40, align: 'left', card: '#FFF0F7', padX: 22, padY: 20, radius: 20 } }), 150, 632);
+    footer(c, PLUM);
+  },
+  spotlight(c, v, h) {
+    const gr = c.createRadialGradient(W / 2, H * 0.34, 10, W / 2, H * 0.34, W * 0.75); gr.addColorStop(0, '#F45AA8'); gr.addColorStop(0.45, '#E01E80'); gr.addColorStop(0.75, '#D6006F'); gr.addColorStop(1, '#B8005F'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    [[110, 110, 18, '#fff'], [146, 82, 9, '#FFD7EA'], [432, 96, 12, '#CDEBFF'], [500, 196, 13, '#fff'], [46, 232, 9, '#E3D2FF'], [494, 236, 6, '#FFD7EA']].forEach(a => sparkle(c, ...a));
+    placeItems(c, textItems(c, v, h, { x: W / 2, align: 'center', maxW: 460, kickStyle: 'serif', kickSerif: 30, kickColor: '#FFE3F1', headColor: '#fff', headMax: 106, headMax2: 92, numStops: PASTEL, subColor: '#FFE3F1', det: { main: INK, sub: PLUM, accent: BERRY, maxW: 480, x0: 30, align: 'center', card: '#fff', padX: 22, padY: 22, radius: 22 } }), 44, 628);
+    footer(c, '#fff', true);
+  },
+  rainbow(c, v, h) {
+    c.fillStyle = '#F5F0FF'; c.fillRect(0, 0, W, H);
+    const cx = 270, cy = 238;
+    [[PINK, 180], [ORANGE, 151], [LAV, 122], [BLUE, 93]].forEach(([col, r]) => { c.beginPath(); c.arc(cx, cy, r, Math.PI, 0); c.lineWidth = 28; c.lineCap = 'round'; c.strokeStyle = col; c.stroke(); });
+    [[cx - 202, 24], [cx - 174, 30], [cx - 144, 22], [cx + 144, 22], [cx + 174, 30], [cx + 202, 24]].forEach(([x, r]) => { c.beginPath(); c.arc(x, cy + 8, r, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); });
+    [[70, 80, 14, PINK], [470, 70, 12, BLUE], [492, 122, 7, LAV], [48, 140, 7, ORANGE]].forEach(a => sparkle(c, ...a));
+    if (v.A) bigNumber(c, String(v.A), cx, cy - 40, 140, 112, BERRY); else { star(c, cx, cy - 40, 40, 17, BERRY); }
+    placeItems(c, textItems(c, v, h, { x: W / 2, align: 'center', maxW: 460, kickColor: LAV, headColor: INK, headMax: 64, headMax2: 56, numStops: [[0, BERRY], [1, BERRY]], subColor: LAV, subSize: 26, rule: lin(c, W / 2 - 32, 0, W / 2 + 32, 0, [[0, PINK], [0.33, ORANGE], [0.66, LAV], [1, BLUE]]), det: { main: INK, sub: PLUM, accent: BERRY, maxW: 460, x0: 40, align: 'center' } }), 286, 632);
+    footer(c, PLUM);
+  },
+  bunch(c, v, h) {
+    c.fillStyle = '#EAF6FD'; c.fillRect(0, 0, W, H);
+    const sx = 270, sy = 300;
+    balloon(c, 150, 120, 52, 62, BLUE, sx, sy); balloon(c, 392, 118, 52, 62, ORANGE, sx, sy); balloon(c, 206, 70, 44, 54, LAV, sx, sy); balloon(c, 336, 72, 44, 54, PINK, sx, sy);
+    balloon(c, 270, 128, 78, 92, lin(c, 200, 40, 340, 220, [[0, '#FF7DB8'], [0.5, BERRY], [1, '#B8005F']]), sx, sy);
+    [[60, 230, 12, PINK], [480, 220, 14, LAV], [500, 270, 7, BLUE]].forEach(a => sparkle(c, ...a));
+    if (v.A) bigNumber(c, String(v.A), 270, 124, 120, 104, '#fff'); else star(c, 270, 124, 36, 15, '#fff');
+    placeItems(c, textItems(c, v, h, { x: W / 2, align: 'center', maxW: 460, kickColor: BLUE, headColor: INK, headMax: 60, headMax2: 52, numStops: [[0, BERRY], [1, BERRY]], subColor: BLUE, subSize: 26, rule: lin(c, W / 2 - 32, 0, W / 2 + 32, 0, [[0, BLUE], [0.33, LAV], [0.66, PINK], [1, ORANGE]]), det: { main: INK, sub: PLUM, accent: BERRY, maxW: 460, x0: 40, align: 'center' } }), 318, 632);
+    footer(c, PLUM);
+  },
+  star(c, v, h) {
+    berryBg(c, 0.5, 0.3);
+    star(c, 270, 172, 140, 66, '#fff', '#FFD7EA', 10);
+    [[70, 96, 20, 9, '#FFB48F'], [470, 86, 16, 7, '#9ED8FF'], [490, 256, 22, 10, '#CDB2FF'], [54, 266, 14, 6, '#FFD1E6']].forEach(([x, y, r, ri, col]) => star(c, x, y, r, ri, col));
+    if (v.A) bigNumber(c, String(v.A), 270, 178, 120, 112, BERRY); else sparkle(c, 270, 176, 40, BERRY);
+    placeItems(c, textItems(c, v, h, { x: W / 2, align: 'center', maxW: 470, kickColor: '#FFE3F1', headColor: '#fff', headMax: 60, headMax2: 54, numStops: PASTEL, subColor: '#FFE3F1', subSize: 26, det: { main: INK, sub: PLUM, accent: BERRY, maxW: 470, x0: 35, align: 'center', card: '#fff', padX: 20, padY: 20, radius: 22 } }), 318, 632);
+    footer(c, '#fff', true);
+  }
+};
+
+function render(c, designId, v, h, scale) {
+  c.setTransform(scale, 0, 0, scale, 0, 0); c.clearRect(0, 0, W, H); c.textBaseline = 'alphabetic'; c.lineCap = 'butt';
+  DRAW[designId](c, v, h);
+}
+
+/* ---------- UI ---------- */
+const cv = $('cv'), cx = cv.getContext('2d'), mini = $('mini'), mx = mini.getContext('2d');
+function toURL(canvas) { try { return canvas.toDataURL('image/png'); } catch (e) { logoImg = null; return null; } }
+
+function buildDesigns() {
+  const box = $('designs'); box.replaceChildren();
+  DESIGNS[state.type].forEach(([id, label]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.setAttribute('aria-pressed', String(state.design[state.type] === id));
+    const img = document.createElement('img'); img.alt = ''; const span = document.createElement('span'); span.textContent = label;
+    b.append(img, span); b.addEventListener('click', () => { state.design[state.type] = id; update(); });
+    box.append(b);
+  });
+}
+function buildHeads(v) {
+  const box = $('heads'); const list = available(v); const cur = state.head[state.type];
+  if (cur !== 'own' && !list.some(x => x.id === cur)) state.head[state.type] = list[0].id;
+  box.replaceChildren();
+  const add = (id, text) => {
+    const l = document.createElement('label'); const r = document.createElement('input'); r.type = 'radio'; r.name = 'head'; r.value = id; r.checked = state.head[state.type] === id;
+    r.addEventListener('change', () => { state.head[state.type] = id; update(); if (id === 'own') $('f-own').focus(); });
+    const s = document.createElement('span'); s.textContent = text; l.append(r, s); box.append(l);
+  };
+  list.forEach(hd => { const tpl = hd.id === 'classic' && !v.A ? hd.alt : hd.t; add(hd.id, parseLines(tpl, v).map(l => l.map(s => s.t).join('')).join(' ')); });
+  add('own', 'Write your own');
+  $('own').classList.toggle('mk-on', state.head[state.type] === 'own');
+}
+function update() {
+  const v = data();
+  ['t-bday', 't-kids'].forEach(id => $(id).setAttribute('aria-pressed', String(id === 't-' + state.type)));
+  buildHeads(v);
+  const t = $('f-own').value; state.own = t; $('own-count').textContent = t.length + ' / 30';
+  const bad = !!t.trim() && !cleanOwn(t); $('own-msg').hidden = !bad;
+  $('note-msg').hidden = !v.noteBad;
+  const h = headline(v);
+  render(cx, state.design[state.type], v, h, 2);
+  const url = toURL(cv); if (url) $('out').src = url; else { render(cx, state.design[state.type], v, h, 2); $('out').src = toURL(cv) || ''; }
+  [...$('designs').children].forEach(b => { b.setAttribute('aria-pressed', String(state.design[state.type] === b.dataset.id)); render(mx, b.dataset.id, v, h, 0.4); const u = toURL(mini); if (u) b.querySelector('img').src = u; });
+}
+function setType(t) {
+  if (state.type === t) return;
+  const from = SAMPLES[state.type], to = SAMPLES[t];
+  FIELDS.forEach(f => { const el = $('f-' + f); if (el.value === from[f]) el.value = to[f]; });
+  state.type = t; buildDesigns(); update();
+}
+FIELDS.forEach(f => $('f-' + f).value = SAMPLES.bday[f]);
+$('f-age').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, ''); });
+$('f-noage').addEventListener('change', e => { $('f-age').disabled = e.target.checked; update(); });
+let timer = 0;
+[...FIELDS.map(f => 'f-' + f), 'f-own'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 120); }));
+$('t-bday').addEventListener('click', () => setType('bday'));
+$('t-kids').addEventListener('click', () => setType('kids'));
+
+$('copy').addEventListener('click', async () => {
+  const v = data(); const h = headline(v);
+  const head = h.own || h.lines.map(l => l.map(s => s.t).join('')).join(' ');
+  const text = [h.kick + ' ' + head + (h.sub ? '. ' + h.sub : ''), v.line1, v.line2, v.line3, v.note].filter(Boolean).join('\n');
+  try { await navigator.clipboard.writeText(text); $('status').textContent = 'Party details copied. Paste them under the invitation in your text.'; }
+  catch (e) { $('status').textContent = 'Copy didn’t work here. You can type the details into your message instead.'; }
+});
+
+function fileName() { const v = data(); return ((v.name || 'party').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'party') + '-birthday-invite.png'; }
+function getBlob() { return new Promise(r => cv.toBlob(r, 'image/png')); }
+$('save').addEventListener('click', async () => {
+  const blob = await getBlob(); if (!blob) { $('status').textContent = 'The image couldn’t be made. Try again.'; return; }
+  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = fileName();
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  $('status').textContent = 'Downloaded. Now text it to your guests.';
+});
+$('share').addEventListener('click', async () => {
+  const blob = await getBlob(); if (!blob) return;
+  const file = new File([blob], fileName(), { type: 'image/png' });
+  try { await navigator.share({ files: [file], title: 'You’re invited!' }); $('status').textContent = 'Shared!'; }
+  catch (e) { if (e && e.name !== 'AbortError') $('status').textContent = 'Sharing didn’t work here. Use Download instead.'; }
+});
+try { const probe = new File([new Blob(['x'], { type: 'image/png' })], 'x.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [probe] })) $('share').hidden = false; } catch (e) {}
+buildDesigns();
+const logo = new Image();
+logo.onload = () => { logoImg = logo; update(); };
+logo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LOGO_SVG);
+update();
+const fontsToLoad = [`900 40px ${PF}`, `italic 800 40px ${PF}`, `italic 700 20px ${PF}`, `700 13px ${IN}`, `500 13px ${IN}`, `600 13px ${IN}`];
+if (document.fonts) Promise.all(fontsToLoad.map(f => document.fonts.load(f).catch(() => null))).then(() => update());
+}
+</script>
+<footer class="foot"><div class="fcol"><div class="logo"><img class="lmark" src="/images/logo-popper.svg" alt="" width="47" height="48"><span class="lword">Bash Buddy <i>Co.</i></span></div><p>Themed party boxes for easy hosting.</p><div class="social"><a data-social="instagram" hidden>Instagram</a><a data-social="tiktok" hidden>TikTok</a><a data-social="email" hidden>Email us</a></div></div><nav class="fcol" aria-label="Footer"><a href="birthday.html">Shop</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav><nav class="fcol" aria-label="Policies"><a href="shipping-returns.html">Shipping and returns</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="site-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
