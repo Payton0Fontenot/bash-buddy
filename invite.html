@@ -158,22 +158,24 @@ const DESIGNS = {
 // Headlines: lines split by |, {N} name, {P} possessive name, {A} age (holo), {O} ordinal (holo)
 const HEADS = [
   { id: 'classic', t: '{P}|{O} Birthday', alt: '{P}|Birthday', kick: 'You’re invited to', name: true, types: ['bday', 'kids'] },
-  { id: 'celebrating', t: 'Celebrating|{A}', needA: true, types: ['bday'] },
-  { id: 'officially', t: 'Officially {A}', needA: true, types: ['bday'] },
-  { id: 'thriving', t: '{A} and|Thriving', needA: true, types: ['bday'] },
-  { id: 'level', t: 'Level {A}|Unlocked', needA: true, types: ['bday'] },
+  { id: 'letsparty_b', t: 'Let’s|Party!', types: ['bday'] },
+  { id: 'itsbday', t: 'It’s {P}|Birthday!', kick: 'You’re invited', name: true, types: ['bday'] },
+  { id: 'celebrating', t: 'Celebrating|{A}!', needA: true, types: ['bday'] },
+  { id: 'officially', t: 'Officially {A}!', needA: true, types: ['bday'] },
+  { id: 'thriving', t: '{A} and|Thriving!', needA: true, types: ['bday'] },
+  { id: 'level', t: 'Level {A}|Unlocked!', needA: true, types: ['bday'] },
   { id: 'lap', t: 'Another Lap|Around the Sun', types: ['bday'] },
-  { id: 'partylike', t: 'Party Like It’s|{P} Birthday', kick: 'You’re invited to', name: true, types: ['bday'] },
-  { id: 'bigday', t: '{P}|Big Day', kick: 'You’re invited to', name: true, types: ['bday'] },
+  { id: 'partylike', t: 'Party Like It’s|{P} Birthday!', kick: 'You’re invited to', name: true, types: ['bday'] },
+  { id: 'bigday', t: '{P}|Big Day!', kick: 'You’re invited to', name: true, types: ['bday'] },
   { id: 'celebration', t: 'A Birthday|Celebration for {N}', kick: 'You’re invited to', name: true, types: ['bday'] },
   { id: 'era', t: 'In My {A}|Era', needA: true, types: ['bday'] },
-  { id: 'cheers', t: 'Cheers to|{A} Years', needA: true, types: ['bday'] },
-  { id: 'cake', t: 'Here for|the Cake', types: ['bday'] },
-  { id: 'feeling', t: 'Feeling {A}', needA: true, only: 22, types: ['bday'] },
-  { id: 'sweet', t: 'Sweet {A}', needA: true, only: 16, types: ['bday'] },
-  { id: 'finally', t: 'Finally {A}', needA: true, only: 21, types: ['bday'] },
+  { id: 'cheers', t: 'Cheers to|{A} Years!', needA: true, types: ['bday'] },
+  { id: 'cake', t: 'Here for|the Cake!', types: ['bday'] },
+  { id: 'feeling', t: 'Feeling {A}!', needA: true, only: 22, types: ['bday'] },
+  { id: 'sweet', t: 'Sweet {A}!', needA: true, only: 16, types: ['bday'] },
+  { id: 'finally', t: 'Finally {A}!', needA: true, only: 21, types: ['bday'] },
   { id: 'lookwho', t: 'Look Who’s {A}!', needA: true, types: ['kids'] },
-  { id: 'lucky', t: 'Lucky|Number {A}', needA: true, types: ['kids'] },
+  { id: 'lucky', t: 'Lucky|Number {A}!', needA: true, types: ['kids'] },
   { id: 'letsparty', t: 'Let’s Party,|{N} Is {A}!', needA: true, kick: 'You’re invited', name: true, types: ['kids'] }
 ];
 // Profanity check, word by word. ROOTS are flagged anywhere inside a word; WORDS only as whole words.
@@ -248,7 +250,12 @@ function parseLines(tpl, v) {
       last = re.lastIndex;
     }
     if (last < line.length) segs.push({ t: line.slice(last) });
-    return segs;
+    // an exclamation point right after the age takes the same holo gradient as the number
+    for (let i = 0; i < segs.length - 1; i++) {
+      const m2 = segs[i].g && /^!+/.exec(segs[i + 1].t);
+      if (m2) { segs[i].t += m2[0]; segs[i + 1].t = segs[i + 1].t.slice(m2[0].length); }
+    }
+    return segs.filter(s => s.t);
   });
 }
 
